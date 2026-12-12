@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uwanja Wallet · Small loans for footballers</title>
+<meta name="description" content="Uwanja Wallet gives verified football players in Kenya small emergency loans of Ksh 100 to 500 on M-Pesa, with clear fees and no penalty charges. Now in pilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#0b6b36;--deep:#063d20;--night:#04160c;--chalk:#f4f8f2;--ink:#0b1a10;--mute:#5b6d60;--yellow:#ffd23f;--red:#e0394a;--line:#d8e3da}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--chalk);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:.98;margin:0 0 .35em;letter-spacing:-.005em}
+h2{font-size:clamp(38px,5.4vw,64px)}h3{font-size:26px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;background:var(--yellow);color:var(--ink);font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.kick{font:700 15px Inter,sans-serif;color:var(--pitch);margin-bottom:10px;display:block}
+section{padding:96px 0}
+@media(max-width:700px){section{padding:68px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 26px "Barlow Condensed",sans-serif;text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;opacity:.85;font-size:15px}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+@media(max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff"/><polygon points="16,8.5 22.5,13.2 20,20.8 12,20.8 9.5,13.2" fill="#063d20"/><path d="M16 8.5V3M22.5 13.2l5-2M20 20.8l3.5 5M12 20.8l-3.5 5M9.5 13.2l-5-2" stroke="#063d20" stroke-width="1.6"/></svg>Uwanja</a>
+ <ul><li><a href="#how">How it works</a></li><li><a href="#levels">Levels</a></li><li><a href="#calc">Calculator</a></li><li><a href="#teams">For teams</a></li><li><a href="#faq">FAQ</a></li></ul>
+ <a class="btn" href="/app/">Open the app</a>
+</div></nav>
+
+<style>
+.hero{background:var(--pitch);color:#fff;position:relative;overflow:hidden;padding:72px 0 0}
+.hero .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end}
+.hero h1{font-size:clamp(56px,9vw,124px);text-transform:uppercase}
+.hero h1 em{color:var(--yellow);font-style:italic}
+.hero p.lead{font-size:20px;max-width:30em;opacity:.95}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 72px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.25);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:22px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--yellow);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.phone{justify-self:center;width:min(330px,100%);background:#0b1a10;border-radius:44px 44px 0 0;padding:14px 14px 0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.screen{background:#f4f8f2;color:var(--ink);border-radius:32px 32px 0 0;padding:20px 16px 22px;min-height:470px;font-size:14px}
+.screen .bal{background:var(--pitch);color:#fff;border-radius:20px;padding:16px;margin:12px 0}
+.screen .bal b{display:block;font:800 52px/1 "Barlow Condensed",sans-serif;margin:4px 0}
+.screen .chip{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.screen .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.screen .mini div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.screen .mini b{font:800 24px "Barlow Condensed",sans-serif;display:block}
+.screen .go{background:var(--yellow);border-radius:14px;text-align:center;font-weight:700;padding:13px;margin:12px 0}
+.screen .tx{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+.screen .tx span:last-child{font-weight:700}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .cta{margin-bottom:40px}}
+</style>
+<header class="hero" id="top">
+ <svg class="lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3"><rect x="20" y="20" width="1160" height="660"/><line x1="600" y1="20" x2="600" y2="680"/><circle cx="600" cy="350" r="110"/><rect x="20" y="190" width="170" height="320"/><rect x="1010" y="190" width="170" height="320"/><rect x="20" y="270" width="60" height="160"/><rect x="1120" y="270" width="60" height="160"/><path d="M190 280a90 90 0 0 1 0 140M1010 280a90 90 0 0 0 0 140"/></svg>
+ <div class="wrap">
+  <div>
+   <span class="pill"><i></i>Pilot launching with Kenyan amateur clubs</span>
+   <h1>Matchday money, <em>sorted.</em></h1>
+   <p class="lead">Small emergency loans of Ksh 100 to 500 for football players, sent to M-Pesa in under a minute. Fare to the away game, food after training, airtime to reach the coach.</p>
+   <div class="cta"><a class="btn" href="/app/">Try the player app</a><a class="btn line" href="#waitlist">Join the pilot</a></div>
+  </div>
+  <div class="phone" aria-label="Preview of the player app home screen" role="img">
+   <div class="screen">
+    <div style="display:flex;justify-content:space-between;font-weight:600"><span>Good evening, Brian</span><span>⚽</span></div>
+    <div class="bal"><span class="chip">✓ Verified player · Level 4</span><div style="margin-top:12px;opacity:.85">Available to borrow</div><b>Ksh 500</b><small style="opacity:.85">Outstanding: Ksh 0</small></div>
+    <div class="mini"><div><b>4</b>Loans repaid</div><div><b>92</b>Reliability score</div></div>
+    <div class="go">Apply for a loan</div>
+    <div class="tx"><span>Loan repayment<br><small style="color:var(--mute)">12 Dec</small></span><span style="color:var(--pitch)">+ Ksh 216</span></div>
+    <div class="tx"><span>Loan to M-Pesa<br><small style="color:var(--mute)">8 Dec</small></span><span>Ksh 200</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.ticker{background:var(--night);color:var(--yellow);overflow:hidden;white-space:nowrap;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.ticker div{display:inline-block;padding:16px 0;animation:roll 32s linear infinite}
+.ticker span{margin:0 28px}.ticker span::before{content:"●";color:#fff;margin-right:28px;font-size:12px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-label="Key facts"><div id="tick"></div></div>
+
+<style>
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:38px}
+.use{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.use .amt{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--pitch)}
+.use p{color:var(--mute);margin:0}
+.use svg{width:44px;height:44px;margin-bottom:12px}
+@media(max-width:900px){.uses{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.uses{grid-template-columns:1fr}}
+</style>
+<section id="why"><div class="wrap">
+ <span class="kick">Built for the pitch, not the bank</span>
+ <h2 style="max-width:14em">The small gaps that keep players off the team sheet.</h2>
+ <p style="max-width:40em;color:var(--mute);font-size:19px">Ordinary lending apps don't know you train four nights a week or that your club vouches for you. Uwanja does, and it uses that to open a limit that grows as you repay.</p>
+ <div class="uses">
+  <div class="use"><svg viewBox="0 0 44 44" fill="none" stroke="#0b6b36" stroke-width="2.5"><rect x="6" y="9" width="32" height="22" rx="5"/><circle cx="14" cy="34" r="3"/><circle cx="30" cy="34" r="3"/><path d="M6 20h32M17 9v11M27 9v11"/></svg><div class="amt">Ksh 150</div><h3>Matatu to the away game</h3><p>Get there with the squad instead of watching the score on WhatsApp.</p></div>
+  <div class="use"><svg viewBox="0 0 44 44" fill="none" stroke="#0b6b36" stroke-width="2.5"><path d="M8 22h28a14 14 0 0 1-28 0zM14 14c0-3 3-3 3-6M22 14c0-3 3-3 3-6M30 14c0-3 3-3 3-6"/></svg><div class="amt">Ksh 200</div><h3>A proper meal after training</h3><p>Recover right before the next session, not on an empty stomach.</p></div>
+  <div class="use"><svg viewBox="0 0 44 44" fill="none" stroke="#0b6b36" stroke-width="2.5"><rect x="13" y="5" width="18" height="34" rx="4"/><path d="M20 33h4M5 16a14 14 0 0 1 0 12M39 16a14 14 0 0 1 0 12"/></svg><div class="amt">Ksh 100</div><h3>Airtime and bundles</h3><p>Answer the coach, confirm the fixture, send the trial video.</p></div>
+  <div class="use"><svg viewBox="0 0 44 44" fill="none" stroke="#0b6b36" stroke-width="2.5"><path d="M6 30l4-14 10 4 6-6 12 8v8a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4zM12 34v2M20 34v2M28 34v2"/></svg><div class="amt">Ksh 500</div><h3>Boots repair or kit fees</h3><p>Fix the split sole before Saturday instead of playing through it.</p></div>
+ </div>
+ <p style="font-size:14px;color:var(--mute);margin-top:16px">Amounts are examples of typical needs.</p>
+</div></section>
+
+<style>
+#how{background:var(--deep);color:#fff}
+#how .kick{color:var(--yellow)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;position:relative}
+.clock::before{content:"";position:absolute;top:31px;left:0;right:0;height:3px;background:rgba(255,255,255,.2)}
+.clock div{padding-right:22px;position:relative}
+.clock .min{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--yellow);color:var(--ink);font:800 26px "Barlow Condensed",sans-serif;margin-bottom:18px;position:relative}
+.clock p{opacity:.85}
+@media(max-width:860px){.clock{grid-template-columns:1fr 1fr;row-gap:30px}.clock::before{display:none}}
+@media(max-width:480px){.clock{grid-template-columns:1fr}}
+</style>
+<section id="how"><div class="wrap">
+ <span class="kick">How it works</span>
+ <h2>From sign-up to M-Pesa in four moves.</h2>
+ <div class="clock">
+  <div><span class="min">1'</span><h3>Register</h3><p>Name, M-Pesa number, team, league and position. Adults 18 and over only.</p></div>
+  <div><span class="min">15'</span><h3>Get team-verified</h3><p>Your coach or team official confirms you're on the squad. They never see your loans.</p></div>
+  <div><span class="min">45'</span><h3>Borrow</h3><p>Pick Ksh 100 to 500 and 7, 14 or 30 days. You see the exact total before you accept.</p></div>
+  <div><span class="min">90'</span><h3>Repay and level up</h3><p>Pay all or part by STK push or Paybill. Repay on time and your limit grows.</p></div>
+ </div>
+</div></section>
+
+<style>
+.table{margin-top:36px;background:#fff;border-radius:22px;overflow:hidden;border:1.5px solid var(--line)}
+.trow{display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,2fr) 140px;gap:16px;align-items:center;padding:18px 22px;border-top:1.5px solid var(--line)}
+.trow:first-child{border-top:0;background:var(--night);color:#fff;font-size:13px;font-weight:700;padding:12px 22px}
+.trow .pos{font:800 40px/1 "Barlow Condensed",sans-serif;color:var(--pitch)}
+.trow .lim{font:800 34px/1 "Barlow Condensed",sans-serif;text-align:right}
+.trow.top{background:#fff8d9}
+.trow .arrow{color:var(--pitch);font-weight:700}
+@media(max-width:700px){.trow{grid-template-columns:52px minmax(0,1fr) auto}.trow .req{grid-column:2/4;font-size:15px;color:var(--mute)}.trow:first-child .req{display:none}}
+</style>
+<section id="levels"><div class="wrap">
+ <span class="kick">The promotion table</span>
+ <h2 style="max-width:13em">Your limit climbs the table as you repay.</h2>
+ <p style="max-width:40em;color:var(--mute);font-size:19px">No automatic increases, no surprise top-ups. You move up a level by earning it, and a late repayment drops you one place. That's the only consequence: no penalty fees.</p>
+ <div class="table" role="table" aria-label="Borrowing levels">
+  <div class="trow" role="row"><span role="columnheader">Level</span><span role="columnheader">Status</span><span class="req" role="columnheader">How you get there</span><span role="columnheader" style="text-align:right">Limit</span></div>
+  <div class="trow" role="row"><span class="pos">1</span><b>New player</b><span class="req">Create an account and pass the age check</span><span class="lim">Ksh 100</span></div>
+  <div class="trow" role="row"><span class="pos">2</span><b>Verified player</b><span class="req">Your team official confirms you're on the squad</span><span class="lim">Ksh 200</span></div>
+  <div class="trow" role="row"><span class="pos">3</span><b>Good repayment record</b><span class="req">Two loans repaid on time</span><span class="lim">Ksh 350</span></div>
+  <div class="trow top" role="row"><span class="pos">4</span><b>Highly reliable player</b><span class="req">Five on-time repayments and a reliability score of 75+</span><span class="lim">Ksh 500</span></div>
+ </div>
+</div></section>
+
+<style>
+#calc{background:var(--yellow)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.calc .box{background:var(--ink);color:#fff;border-radius:28px;padding:30px}
+.calc .big{font:800 clamp(64px,10vw,110px)/1 "Barlow Condensed",sans-serif;color:var(--yellow)}
+.calc input[type=range]{width:100%;accent-color:var(--yellow);min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.seg button{min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.lines2 div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.15)}
+.lines2 b{font-size:19px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+</style>
+<section id="calc"><div class="wrap calc">
+ <div>
+  <span class="kick" style="color:var(--ink)">Know the full score first</span>
+  <h2>See exactly what you'll repay before you borrow.</h2>
+  <p style="font-size:19px">Principal, fee, total and due date are shown on one screen before you accept. Nothing is added afterwards.</p>
+  <p style="font-size:14px">Fees shown are sample pilot pricing. Final pricing will be set in line with Central Bank of Kenya rules and shown in your loan agreement.</p>
+ </div>
+ <div class="box">
+  <label for="amt" style="font-weight:600">I need</label>
+  <div class="big" id="c-amt">Ksh 300</div>
+  <input type="range" id="amt" min="100" max="500" step="50" value="300">
+  <div style="font-weight:600;margin-top:14px">Repay within</div>
+  <div class="seg" id="terms" role="group" aria-label="Repayment period"><button type="button" data-t="7" aria-pressed="false">7 days</button><button type="button" data-t="14" aria-pressed="true">14 days</button><button type="button" data-t="30" aria-pressed="false">30 days</button></div>
+  <div class="lines2" style="margin-top:18px">
+   <div><span>Sent to your M-Pesa</span><b id="c-get"></b></div>
+   <div><span id="c-feel">Fee</span><b id="c-fee"></b></div>
+   <div><span>Total to repay</span><b id="c-tot" style="color:var(--yellow)"></b></div>
+   <div><span>Due date if you borrow today</span><b id="c-due"></b></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.score{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.weights div{margin-bottom:18px}
+.weights .h{display:flex;justify-content:space-between;font-weight:600}
+.weights .bar{height:16px;background:#e3ebe4;border-radius:99px;margin-top:6px;overflow:hidden}
+.weights .bar i{display:block;height:100%;background:var(--pitch);border-radius:99px}
+.weights .h b{font:800 24px "Barlow Condensed",sans-serif;color:var(--pitch)}
+@media(max-width:860px){.score{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="score"><div class="wrap score">
+ <div>
+  <span class="kick">The player reliability score</span>
+  <h2>Scored like a footballer, not a stranger.</h2>
+  <p style="color:var(--mute);font-size:19px">Your score blends how you repay with signals that you're an active, real player. Match appearances help confirm you play; they're never treated as proof of income.</p>
+ </div>
+ <div class="weights" id="weights"></div>
+</div></section>
+
+<style>
+#teams{background:var(--night);color:#fff}
+#teams .kick{color:var(--yellow)}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.roster{background:#0c2616;border-radius:24px;padding:22px;border:1.5px solid #1d4029}
+.roster .r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #1d4029}
+.roster .r:first-of-type{border-top:0}
+.roster .no{width:40px;height:40px;border-radius:50%;background:var(--pitch);display:flex;align-items:center;justify-content:center;font:800 20px "Barlow Condensed",sans-serif}
+.roster .ok{font-size:13px;font-weight:700;background:var(--yellow);color:var(--ink);border-radius:99px;padding:4px 12px}
+.roster .wait{font-size:13px;font-weight:700;border:1.5px solid #fff;border-radius:99px;padding:3px 12px}
+.ticks{list-style:none;padding:0;margin:20px 0 0}
+.ticks li{padding-left:32px;position:relative;margin-bottom:12px}
+.ticks li::before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:800}
+@media(max-width:860px){.teams{grid-template-columns:1fr}}
+</style>
+<section id="teams"><div class="wrap teams">
+ <div>
+  <span class="kick">For coaches and team officials</span>
+  <h2>You vouch for the squad. We handle the rest.</h2>
+  <p style="opacity:.85;font-size:19px">Register your club once, then confirm which players are on your roster. Verification is what unlocks higher limits, and it keeps fake accounts out.</p>
+  <ul class="ticks">
+   <li>See only names, positions and verification status</li>
+   <li>Never see a player's loans, balances or repayment history</li>
+   <li>Never asked to chase, collect or guarantee anyone's debt</li>
+  </ul>
+ </div>
+ <div class="roster" aria-label="Example team verification screen">
+  <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap"><b style="font:800 24px Barlow Condensed,sans-serif">Kibera Stars FC · Squad</b><span style="opacity:.7;font-size:14px">Example roster</span></div>
+  <div class="r"><span class="no">1</span><span>Kevin Otieno<br><small style="opacity:.7">Goalkeeper</small></span><span class="ok">Verified</span></div>
+  <div class="r"><span class="no">4</span><span>Brian Mwangi<br><small style="opacity:.7">Defender</small></span><span class="ok">Verified</span></div>
+  <div class="r"><span class="no">8</span><span>Faith Achieng<br><small style="opacity:.7">Midfielder</small></span><span class="wait">Confirm</span></div>
+  <div class="r"><span class="no">9</span><span>Dennis Kiprop<br><small style="opacity:.7">Forward</small></span><span class="wait">Confirm</span></div>
+ </div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.rule{border-top:5px solid var(--pitch);padding-top:18px}
+.rule p{color:var(--mute);margin:0}
+@media(max-width:860px){.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+</style>
+<section id="fair"><div class="wrap">
+ <span class="kick">Fair play rules</span>
+ <h2 style="max-width:14em">Six rules we play by, written down.</h2>
+ <div class="rules">
+  <div class="rule"><h3>No hidden charges</h3><p>Principal, fee, total and due date are shown before you accept. Nothing is added later.</p></div>
+  <div class="rule"><h3>No penalty fees</h3><p>Late repayment moves you down one level. It doesn't grow your debt.</p></div>
+  <div class="rule"><h3>No shaming</h3><p>We never contact your teammates, coach, family or friends about a loan.</p></div>
+  <div class="rule"><h3>No automatic increases</h3><p>Your limit only rises when you've earned it, and you choose how much to take.</p></div>
+  <div class="rule"><h3>Adults only</h3><p>Borrowing is for players aged 18 and over. Youth players can't open an account.</p></div>
+  <div class="rule"><h3>Your data stays yours</h3><p>We collect only what's needed and handle it under Kenya's Data Protection Act.</p></div>
+ </div>
+</div></section>
+
+<style>
+#faq{background:#e6efe7}
+.faq{max-width:860px}
+.faq details{background:#fff;border-radius:18px;margin-bottom:12px;border:1.5px solid var(--line)}
+.faq summary{cursor:pointer;padding:20px 24px;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--pitch)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 24px 20px;margin:0;color:var(--mute)}
+</style>
+<section id="faq"><div class="wrap faq">
+ <span class="kick">Questions from the dressing room</span>
+ <h2>FAQ</h2>
+ <details><summary>Who can use Uwanja?</summary><p>Adult football players in Kenya, at grassroots, amateur or semi-professional level, with an M-Pesa line in their own name.</p></details>
+ <details><summary>Do I need a payslip?</summary><p>No. Your limit starts from team verification and grows with your repayment record, not from a salary.</p></details>
+ <details><summary>Can my coach see my loans?</summary><p>No. Team officials only confirm that you play for them. Loan amounts, balances and history are private to you.</p></details>
+ <details><summary>What happens if I repay late?</summary><p>Your borrowing level drops by one. There are no penalty fees, and nobody you know will be contacted. Tell us early if you're struggling and we'll talk it through.</p></details>
+ <details><summary>Can I repay part of a loan?</summary><p>Yes. Partial repayments by STK push or Paybill reduce your balance straight away.</p></details>
+ <details><summary>Is Uwanja lending yet?</summary><p>Not yet. We're preparing a pilot with partner clubs and completing the licensing route with the Central Bank of Kenya. The app on this site is a demo you can try with no real money.</p></details>
+</div></section>
+
+<style>
+#waitlist{background:var(--pitch);color:#fff}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.wl form{background:#fff;color:var(--ink);border-radius:26px;padding:26px}
+.wl label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+.wl input,.wl select{width:100%;min-height:50px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.wl .btn{width:100%;margin-top:18px}
+.wl .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.wl{grid-template-columns:1fr}}
+@media(max-width:480px){.wl .two{grid-template-columns:1fr}}
+</style>
+<section id="waitlist"><div class="wrap wl">
+ <div>
+  <span class="kick" style="color:var(--yellow)">Kick-off is close</span>
+  <h2>Join the pilot squad.</h2>
+  <p style="font-size:19px;opacity:.92">We're starting with a small group of clubs and players. Leave your details and we'll message you when your club can join. Team officials: register your interest too.</p>
+ </div>
+ <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
+  <input type="hidden" name="form-name" value="waitlist">
+  <p hidden><label>Leave empty <input name="bot-field"></label></p>
+  <label for="w-name">Full name</label><input id="w-name" name="name" required autocomplete="name">
+  <div class="two">
+   <div><label for="w-phone">Phone (M-Pesa)</label><input id="w-phone" name="phone" required inputmode="tel" placeholder="07XX XXX XXX"></div>
+   <div><label for="w-role">I am a</label><select id="w-role" name="role"><option>Player</option><option>Coach or team official</option><option>League or academy</option></select></div>
+  </div>
+  <label for="w-team">Team or club</label><input id="w-team" name="team" required>
+  <label for="w-county">County</label><input id="w-county" name="county" placeholder="e.g. Nairobi">
+  <button class="btn" type="submit">Join the waitlist</button>
+  <p style="font-size:13px;color:var(--mute);margin:12px 0 0">We use these details only to contact you about the pilot.</p>
+ </form>
+</div></section>
+
+<style>
+footer{background:var(--night);color:#cfe0d3;padding:48px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+footer p{margin:0 0 8px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+ <div><a class="brand" href="#top" style="color:#fff"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff"/><polygon points="16,8.5 22.5,13.2 20,20.8 12,20.8 9.5,13.2" fill="#063d20"/></svg>Uwanja</a><p style="margin-top:10px">Small loans for footballers.</p></div>
+ <div>
+  <p>Uwanja Wallet is in pre-launch. It is not yet lending, and the player app on this site is a demonstration that moves no real money. Lending will begin only once the applicable Central Bank of Kenya licensing or registration is in place.</p>
+  <p>Example names, clubs and amounts on this page are illustrative. M-Pesa is a trademark of Safaricom PLC; Uwanja is not affiliated with Safaricom.</p>
+  <p>© <span id="yr"></span> Uwanja Wallet</p>
+ </div>
+</div></footer>
+
+<script>
+{
+const FEES={7:.05,14:.08,30:.12};
+const ksh=n=>'Ksh '+Math.round(n).toLocaleString('en-KE');
+const facts=['Ksh 100 to 500','Sent to M-Pesa','Repay in 7, 14 or 30 days','No penalty fees','Team-verified players','Adults 18+'];
+const t=facts.map(f=>`<span>${f}</span>`).join('');
+document.getElementById('tick').innerHTML=t+t+t+t;
+const W=[['Previous loan repayment',35],['Verified team membership',20],['Time with current team',15],['Consistent football participation',15],['Account activity and reliability',15]];
+document.getElementById('weights').innerHTML=W.map(w=>`<div><div class="h"><span>${w[0]}</span><b>${w[1]}%</b></div><div class="bar"><i style="width:${w[1]/35*100}%"></i></div></div>`).join('');
+let term=14;
+const amt=document.getElementById('amt');
+function calc(){
+ const a=+amt.value,fee=Math.round(a*FEES[term]),d=new Date();d.setDate(d.getDate()+term);
+ document.getElementById('c-amt').textContent=ksh(a);
+ document.getElementById('c-get').textContent=ksh(a);
+ document.getElementById('c-feel').textContent=`Fee (${Math.round(FEES[term]*100)}%)`;
+ document.getElementById('c-fee').textContent=ksh(fee);
+ document.getElementById('c-tot').textContent=ksh(a+fee);
+ document.getElementById('c-due').textContent=d.toLocaleDateString('en-KE',{day:'numeric',month:'short'});
+}
+amt.addEventListener('input',calc);
+document.getElementById('terms').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;term=+b.dataset.t;document.querySelectorAll('#terms button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+calc();
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
