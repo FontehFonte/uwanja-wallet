@@ -1,15 +1,17 @@
 # Uwanja Wallet
 
-Website and player-app prototype for Uwanja Wallet: small emergency loans (Ksh 100–500) for football players in Kenya.
+Small loans (Ksh 100–500) for NSL and KPL footballers in Kenya, sent to M-Pesa within 30 minutes.
 
-- `index.html` – marketing site (how it works, levels, fee calculator, reliability score, team verification, FAQ, pilot waitlist via Netlify Forms)
-- `app/index.html` – player app demo (register, team verification, borrow, repay, history, profile). Data stays in the browser; no real money moves.
-- `team/index.html` – team dashboard demo: club officials confirm which players are in their squad (names and positions only, never loans)
-- `admin/index.html` – admin console demo: lending metrics, loan review queue, players (suspend/reactivate), clubs, M-Pesa log, risk flags, complaints, pricing and limits, CSV export for Excel
-- `thanks.html` – waitlist confirmation page
+## What's here
+- `index.html` – public website
+- `app/` – player app: sign up with phone + 4-digit PIN, club and league, and at least one proof (FIFA Connect ID, national ID number or licence photo); request loans; report repayments with the M-Pesa code
+- `admin/` – admin console: loan requests with a 30-minute countdown, player verification (with licence photos), payment confirmation, players, loans, settings, CSV export
+- `netlify/functions/api.mjs` – the API; data is stored in Netlify Blobs (store `uwanja`)
+- `alerts.html` – hidden Netlify form used to email the admin about new requests and verifications
 
-The demos share data through the browser's localStorage, so pricing saved in the admin console and confirmations made on the team dashboard show up in the player app in the same browser. A production version needs a backend (e.g. Django + PostgreSQL), staff authentication and the M-Pesa Daraja API.
+## Setup on Netlify
+1. Environment variable `ADMIN_PASSWORD` (8+ characters) – required; admin calls are refused without it. Redeploy after setting it.
+2. Forms: enable form detection, redeploy, then add an email notification for the `uwanja-alerts` form.
+3. In the admin console Settings, fill in where players should send repayments.
 
-Static site, no build step. Deployed on Netlify from this repository.
-
-Fees in the demo (5% / 8% / 12% for 7 / 14 / 30 days) are placeholders. Lending must not start until the applicable Central Bank of Kenya licensing or registration is in place.
+Money is sent and received manually through M-Pesa; the admin records the M-Pesa codes. Fee levels are placeholders until set in Settings. Lending must comply with the Central Bank of Kenya rules that apply to the business.
