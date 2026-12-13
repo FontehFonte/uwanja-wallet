@@ -8,24 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--side:#04160c;--pitch:#0b6b36;--bg:#eef3ef;--card:#fff;--ink:#0b1a10;--mute:#5b6d60;--line:#dbe5dd;--yellow:#ffd23f;--red:#c8323c;--amber:#b86e00;--blue:#1f5fbf}
+:root{--side:#04160c;--pitch:#0b6b36;--bg:#eef3ef;--card:#fff;--ink:#0b1a10;--mute:#5b6d60;--line:#dbe5dd;--yellow:#ffd23f;--red:#c8323c;--blue:#1f5fbf}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1;margin:0 0 .4em}
 h1{font-size:34px}h2{font-size:24px}
 button,select,input{font:inherit}
-button{min-height:38px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+button{min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
 button.pri{background:var(--pitch);border-color:var(--pitch);color:#fff}
 button.bad{color:var(--red);border-color:#efc2c6}
-button.sm{min-height:32px;padding:3px 10px;font-size:13px}
-input,select{min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:16px}
+button.sm{min-height:34px;padding:3px 10px;font-size:13px}
+input,select{min-height:42px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:16px}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:12px;font-weight:700;color:var(--mute);padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -35,301 +35,172 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 aside{background:var(--side);color:#cfe0d3;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;align-items:center;gap:9px;color:#fff;font:800 24px "Barlow Condensed",sans-serif;padding:4px 8px 16px;text-decoration:none}
 .brand small{font:600 11px Inter,sans-serif;background:var(--yellow);color:var(--ink);border-radius:99px;padding:2px 8px}
-aside button{background:none;border:0;color:inherit;text-align:left;justify-content:flex-start;width:100%;display:flex;align-items:center;gap:10px;min-height:42px;border-radius:10px;font-weight:500}
+aside button{background:none;border:0;color:inherit;text-align:left;width:100%;display:flex;align-items:center;gap:10px;min-height:42px;border-radius:10px;font-weight:500}
 aside button:hover{background:#0c2616}
 aside button[aria-current=page]{background:var(--pitch);color:#fff;font-weight:700}
 aside .cnt{margin-left:auto;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;border-radius:99px;padding:0 8px}
-aside .foot{margin-top:auto;font-size:12px;opacity:.7;padding:8px}
-aside .foot a{color:#fff}
+aside .cnt.hot{background:var(--red);color:#fff}
+aside .foot{margin-top:auto;font-size:12px;opacity:.75;padding:8px}
 main{padding:22px clamp(14px,3vw,34px) 60px}
-.demo{background:#fff4c7;border:1.5px solid #f1d77a;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .head p{margin:0;color:var(--mute)}
-@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:5;top:0}.brand{padding:4px 10px 4px 4px;font-size:20px}.brand small{display:none}aside button{width:auto;white-space:nowrap;flex:none;padding:6px 12px}aside .foot{display:none}}
-</style>
-<div class="layout">
-<aside aria-label="Admin sections">
- <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff"/><polygon points="16,8.5 22.5,13.2 20,20.8 12,20.8 9.5,13.2" fill="#063d20"/></svg>Uwanja <small>Admin</small></a>
- <nav id="nav" style="display:contents"></nav>
- <div class="foot">Signed in as <b>Operations</b><br><a href="/team/">Team dashboard</a> · <a href="/app/">Player app</a></div>
-</aside>
-<main>
- <div class="demo"><b>Demo console with generated sample data.</b> Nothing here touches real players or money. A live version needs a secure staff login and a backend; this one saves changes in this browser only. Settings you save here are picked up by the <a href="/app/">player app</a> in the same browser.</div>
- <div id="view" aria-live="polite"></div>
-</main>
-</div>
-
-<style>
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
-.kpi span{font-size:13px;color:var(--mute);display:block}
-.kpi b{font:800 30px/1.1 "Barlow Condensed",sans-serif;display:block;margin-top:4px}
-.kpi small{font-size:12px;color:var(--mute)}
-.kpi.warn b{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi span{font-size:13px;color:var(--mute);display:block}.kpi b{font:800 28px/1.1 "Barlow Condensed",sans-serif}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
-.chart{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:8px;border-bottom:1.5px solid var(--line)}
-.chart div{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%}
-.chart i{flex:1;background:var(--pitch);border-radius:3px 3px 0 0;min-height:1px}
-.chart i+i{background:var(--yellow)}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--pitch);margin-right:6px}
-.legend span+span::before{background:var(--yellow)}
+.req{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,320px);gap:16px;align-items:start}
+.timer{border-radius:14px;padding:10px;text-align:center;background:#e3f4e8;color:#0b5a2d}
+.timer b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}
+.timer.warn{background:#fff1c9;color:#6b4a00}.timer.late{background:#fde3e5;color:var(--red)}
+.req h2{font-size:26px;margin:0 0 2px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin-top:8px}
+.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600}
+.act{display:grid;gap:8px}
+.act .line{display:flex;gap:8px}.act .line input{flex:1}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
 .t-ok{background:#ddf3e5;color:#0b6b36}.t-due{background:#e6eefc;color:var(--blue)}.t-late{background:#fde3e5;color:var(--red)}.t-pend{background:#fff1c9;color:#7a5200}.t-off{background:#eceeec;color:#555}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.tools input{flex:1 1 220px}
-.flag{border-left:4px solid var(--red);padding:10px 12px;background:#fff7f7;border-radius:10px;margin-top:10px}
-.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.form label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px}
+.empty{color:var(--mute);margin:0}
 .note{font-size:13px;color:var(--mute)}
-.bars div{margin-top:8px}.bars .h{display:flex;justify-content:space-between;font-size:13px}
-.bars .b{height:10px;background:#e3ebe4;border-radius:99px;overflow:hidden;margin-top:3px}.bars .b i{display:block;height:100%;background:var(--pitch)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.form label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px}
+.err{background:#fde3e5;color:#7a141b;border-radius:10px;padding:10px 12px;margin-top:10px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;z-index:20}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+.photo{max-width:100%;max-height:320px;border-radius:10px;border:1.5px solid var(--line);margin-top:8px;display:block}
+.login{max-width:420px;margin:12vh auto;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.req{grid-template-columns:90px minmax(0,1fr)}.req .act{grid-column:1/-1}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:5}.brand{font-size:20px;padding:4px 10px 4px 4px}.brand small,aside .foot{display:none}aside button{width:auto;white-space:nowrap;flex:none;padding:6px 12px}}
 </style>
+<div id="root"></div>
 
 <script>
 {
-const AK='uwanja-admin-v1',PK='uwanja-wallet-v1',DAY=864e5;
-const DEF={fees:{7:5,14:8,30:12},terms:{7:true,14:true,30:true},min:100,limits:[100,200,350,500]};
-const ksh=n=>'Ksh '+Math.round(n).toLocaleString('en-KE');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=t=>new Date(t).toLocaleDateString('en-KE',{day:'numeric',month:'short'});
-const fmtT=t=>new Date(t).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const PW='uwanja-admin-pw';
 const $=s=>document.querySelector(s);
-const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ksh=n=>'Ksh '+Math.round(n).toLocaleString('en-KE');
+const fmt=t=>t?new Date(t).toLocaleDateString('en-KE',{day:'numeric',month:'short'}):'–';
+const fmtT=t=>t?new Date(t).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
+const local=p=>'0'+String(p).slice(3);
+let pw='';try{pw=sessionStorage.getItem(PW)||''}catch(e){}
+let D=null,view='requests',err='',q='',photos={},timer=null,seen=null;
 
-function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function generate(){
- const r=rng(20261212),pick=a=>a[Math.floor(r()*a.length)],now=Date.now();
- const F=['Brian','Kevin','Dennis','Faith','Collins','Victor','Mercy','Brian','Samuel','Ian','Joseph','Peter','Eric','Felix','Grace','Allan','Duncan','Kelvin','Moses','Sharon','Tony','Elvis','Caleb','Ruth','Hillary','Martin','Edwin','Esther','Clinton','Amos'];
- const L=['Otieno','Mwangi','Kiprop','Achieng','Wanjala','Kamau','Odhiambo','Njoroge','Mutua','Kiptoo','Ouma','Wekesa','Chebet','Barasa','Owino','Kariuki','Mohamed','Onyango','Kipchumba','Nyamweya','Omondi','Muthoni'];
- const C=[['Kibera Stars FC','Nairobi amateur league','Nairobi'],['Eastlands Lions','Nairobi amateur league','Nairobi'],['Lakeside United','Kisumu county league','Kisumu'],['Highland Rovers','Uasin Gishu county league','Uasin Gishu'],['Coast Rangers FC','Mombasa county league','Mombasa'],['Flamingo FC','Nakuru county league','Nakuru'],['Falls United','Kiambu county league','Kiambu'],['Western Bullets','Kakamega county league','Kakamega']];
- const POS=['Goalkeeper','Defender','Defender','Midfielder','Midfielder','Forward'];
- const clubs=C.map((c,i)=>({id:'C'+(i+1),name:c[0],league:c[1],county:c[2],admin:pick(F)+' '+pick(L)+' (coach)',phone:'07'+String(10000000+Math.floor(r()*89999999)),joined:now-(70+Math.floor(r()*30))*DAY}));
- const players=[],loans=[],tx=[];let lid=1,tid=1;
- for(let i=0;i<140;i++){
-  const club=clubs[i%clubs.length],joined=now-Math.floor(10+r()*80)*DAY,ver=r()<.84;
-  const p={id:'P'+String(i+1).padStart(4,'0'),name:pick(F)+' '+pick(L),phone:'07'+String(10000000+Math.floor(r()*89999999)),club:club.id,pos:pick(POS),joined,verified:ver,status:'active'};
-  players.push(p);
-  const habit=r(); // reliability
-  let t=joined+Math.floor(r()*6)*DAY,ontime=0;
-  while(t<now-DAY){
-   const lvl=!ver?0:ontime>=5?3:ontime>=2?2:1,cap=DEF.limits[lvl];
-   const amt=Math.max(100,Math.round((100+r()*(cap-100))/50)*50),term=pick([7,7,14,14,30]),fee=Math.round(amt*DEF.fees[term]/100);
-   const L={id:'L'+String(lid++).padStart(5,'0'),pid:p.id,amt,fee,total:amt+fee,term,start:t,due:t+term*DAY,paid:0,repaidAt:null,late:false,status:'active'};
-   loans.push(L);tx.push({id:'T'+tid++,ts:t+60000,kind:'Disbursement (B2C)',pid:p.id,amt,ref:'S'+Math.floor(r()*1e9).toString(36).toUpperCase(),ok:r()>.015});
-   const roll=r(),payAt=roll<habit*.92+.06?t+Math.floor(r()*term)*DAY+3600000:roll<.97?L.due+Math.floor(1+r()*12)*DAY:Infinity;
-   if(payAt<now){L.paid=L.total;L.repaidAt=payAt;L.late=payAt>L.due+DAY;if(!L.late)ontime++;tx.push({id:'T'+tid++,ts:payAt,kind:'Repayment (STK push)',pid:p.id,amt:L.total,ref:'S'+Math.floor(r()*1e9).toString(36).toUpperCase(),ok:true});t=payAt+Math.floor(2+r()*14)*DAY}
-   else{if(r()<.35&&L.due<now){L.paid=Math.round(L.total*.5);tx.push({id:'T'+tid++,ts:L.due-DAY,kind:'Partial repayment',pid:p.id,amt:L.paid,ref:'S'+Math.floor(r()*1e9).toString(36).toUpperCase(),ok:true})}break}
-  }
- }
- // applications waiting for manual review
- const waiting=[[players[7],300,'First loan from an account registered today'],[players[19],500,'Phone number shared with another account'],[players[33],200,'Unverified player requested above Ksh 100'],[players[52],350,'Three loans repaid and re-borrowed within one day'],[players[71],250,'Club official has not confirmed membership'],[players[96],100,'New device and new SIM since last loan']];
- waiting.forEach(([p,amt,why],i)=>{const term=14,fee=Math.round(amt*DEF.fees[term]/100);loans.push({id:'L'+String(lid++).padStart(5,'0'),pid:p.id,amt,fee,total:amt+fee,term,start:now-(i+1)*3600000,due:null,paid:0,status:'pending',reason:why})});
- players[19].phone=players[64].phone;players[128].status='suspended';
- const complaints=[[players[4],'Repayment not reflected','Paid by STK push but balance still shows the old amount.',2],[players[41],'Limit dropped','My level went down even though I paid the same day.',5],[players[88],'Wrong team on profile','I moved to another club last month.',1],[players[12],'Fee question','Why is the 30-day fee higher than the 14-day one?',9]].map(([p,topic,text,d],i)=>({id:'Q'+(i+1),pid:p.id,ts:now-d*DAY,topic,text,status:d>6?'Resolved':'Open'}));
- tx.sort((a,b)=>b.ts-a.ts);
- return {clubs,players,loans,tx,complaints,settings:structuredClone(DEF),log:[]};
+async function api(path,body){
+ const r=await fetch('/api/admin'+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-admin-password':pw},body:body?JSON.stringify(body):undefined});
+ let d={};try{d=await r.json()}catch(e){}
+ if(r.status===401||r.status===503||r.status===429){if(r.status===401){pw='';try{sessionStorage.removeItem(PW)}catch(e){}}err=d.error||'Sign in again.';D=null;render();throw new Error(err)}
+ if(!r.ok)throw new Error(d.error||'Something went wrong.');
+ return d;
 }
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+async function load(){D=await api('/data');D.skew=D.now-Date.now();const ids=D.loans.filter(l=>l.status==='requested').map(l=>l.id);if(seen&&ids.some(i=>!seen.includes(i)))toast('New loan request');seen=ids;render()}
+const now=()=>Date.now()+(D?D.skew:0);
+const P=phone=>D.players.find(p=>p.phone===phone)||{};
 
-let D=load(AK);
-if(!D||!D.players)D=generate();
-D.settings=Object.assign(structuredClone(DEF),D.settings||{});
-const save=()=>store(AK,D);
-save();
-
-// demo player from the player app, same browser
-function appPlayer(){
- const S=load(PK);if(!S||!S.p)return null;
- const club=D.clubs.find(c=>c.name.trim().toLowerCase()===String(S.p.team).trim().toLowerCase());
- return {S,p:{id:'APP',name:S.p.name+' (player app)',phone:S.p.phone,club:club?club.id:null,clubName:S.p.team,pos:S.p.pos,joined:S.p.created||Date.now(),verified:!!S.p.verified,status:S.p.suspended?'suspended':'active',app:true},
-  loans:S.loans.map(l=>({id:'APP-'+String(l.id).slice(-5),pid:'APP',amt:l.amt,fee:l.fee,total:l.total,term:l.term,start:l.start,due:l.due,paid:l.paid,late:l.late,repaidAt:l.repaidAt||null,status:l.status==='repaid'?'repaid':'active'}))};
-}
-function all(){
- const a=appPlayer();
- return {players:a?[a.p,...D.players]:D.players,loans:a?[...a.loans,...D.loans]:D.loans};
-}
-const now=()=>Date.now();
-function lstate(l){
- if(l.status==='pending')return['Pending review','t-pend'];
- if(l.status==='rejected')return['Rejected','t-off'];
- if(l.paid>=l.total)return[l.late?'Repaid late':'Repaid','t-ok'];
- if(now()>l.due+30*DAY)return['Default (30+ days)','t-late'];
- if(now()>l.due)return['Overdue','t-late'];
- return['Active','t-due'];
-}
-const pname=(id,P)=>(P.find(p=>p.id===id)||{}).name||id;
-const cname=id=>(D.clubs.find(c=>c.id===id)||{}).name||'Unmatched team';
-
-function flags(){
- const {players,loans}=all(),out=[],byPhone={};
- players.forEach(p=>{(byPhone[p.phone]=byPhone[p.phone]||[]).push(p)});
- Object.values(byPhone).filter(g=>g.length>1).forEach(g=>out.push({sev:'High',title:'Shared phone number',text:`${g.map(p=>p.name).join(' and ')} use the same M-Pesa number ${g[0].phone.slice(0,4)}•••${g[0].phone.slice(-3)}.`,pid:g[0].id}));
- loans.filter(l=>l.status==='pending'&&/re-borrowed|SIM/.test(l.reason||'')).forEach(l=>out.push({sev:'Medium',title:'Unusual borrowing pattern',text:`${pname(l.pid,players)}: ${l.reason}.`,pid:l.pid}));
- players.forEach(p=>{const pl=loans.filter(l=>l.pid===p.id),late=pl.filter(l=>l.late).length;if(late>=3)out.push({sev:'Medium',title:'Repeated late repayment',text:`${p.name} has repaid late ${late} times.`,pid:p.id})});
- players.filter(p=>!p.verified&&now()-p.joined>21*DAY).slice(0,4).forEach(p=>out.push({sev:'Low',title:'Unverified for 3+ weeks',text:`${p.name} (${cname(p.club)}) is still waiting for club confirmation.`,pid:p.id}));
- return out;
-}
-
-let view='overview',q='',filt='all';
-const NAV=[['overview','Overview'],['loans','Loans'],['players','Players'],['clubs','Clubs'],['tx','M-Pesa log'],['flags','Risk flags'],['complaints','Complaints'],['settings','Pricing & limits']];
-
-function render(){
- const pend=D.loans.filter(l=>l.status==='pending').length,open=D.complaints.filter(c=>c.status==='Open').length,fl=flags().length;
- const cnt={loans:pend,complaints:open,flags:fl};
- $('#nav').innerHTML=NAV.map(([k,l])=>`<button type="button" data-v="${k}" ${view===k?'aria-current="page"':''}>${l}${cnt[k]?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('');
- $('#view').innerHTML=V[view]();
- if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
+function shell(inner){
+ const reqs=D.loans.filter(l=>l.status==='requested'),hot=reqs.some(l=>now()-l.requestedAt>D.settings.slaMinutes*6e4);
+ const pend=D.players.filter(p=>p.status==='pending').length;
+ const pays=D.loans.reduce((a,l)=>a+(l.repayments||[]).filter(r=>!r.confirmed&&!r.rejected).length,0);
+ const cnt={requests:[reqs.length,hot],verify:[pend],payments:[pays]};
+ document.title=(reqs.length?`(${reqs.length}) `:'')+'Admin · Uwanja Wallet';
+ const NAV=[['requests','Loan requests'],['verify','Verify players'],['payments','Payments to confirm'],['players','Players'],['loans','All loans'],['settings','Settings']];
+ return `<div class="layout"><aside aria-label="Admin sections"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff"/><polygon points="16,8.5 22.5,13.2 20,20.8 12,20.8 9.5,13.2" fill="#063d20"/></svg>Uwanja <small>Admin</small></a>
+ ${NAV.map(([k,l])=>`<button type="button" data-v="${k}" ${view===k?'aria-current="page"':''}>${l}${cnt[k]&&cnt[k][0]?`<span class="cnt ${cnt[k][1]?'hot':''}">${cnt[k][0]}</span>`:''}</button>`).join('')}
+ <div class="foot">Updates every 20 seconds.<br><button type="button" data-act="signout" style="color:#fff;padding:0;min-height:30px;text-decoration:underline">Sign out</button></div></aside><main>${inner}</main></div>`;
 }
 
 const V={
-overview(){
- const {players,loans}=all(),L=loans.filter(l=>l.status!=='pending'&&l.status!=='rejected'),t=now();
- const disb=L.reduce((a,l)=>a+l.amt,0),repaid=L.reduce((a,l)=>a+l.paid,0);
- const open=L.filter(l=>l.paid<l.total),outst=open.reduce((a,l)=>a+l.total-l.paid,0);
- const over=open.filter(l=>t>l.due),def=open.filter(l=>t>l.due+30*DAY);
- const dueLoans=L.filter(l=>l.due<t),defRate=dueLoans.length?def.length/dueLoans.length*100:0;
- const feeIn=(a,b)=>L.filter(l=>l.paid>=l.total&&l.repaidAt>=a&&l.repaidAt<b).reduce((s,l)=>s+l.fee,0);
+requests(){
+ const set=D.settings,reqs=D.loans.filter(l=>l.status==='requested').sort((a,b)=>a.requestedAt-b.requestedAt);
+ const sent=D.loans.filter(l=>l.status==='sent'),open=sent.filter(l=>l.state!=='repaid');
  const today=new Date();today.setHours(0,0,0,0);
- const revDay=feeIn(today.getTime(),t+1),revMonth=feeIn(t-30*DAY,t+1);
- const days=[...Array(30)].map((_,i)=>{const s=today.getTime()-(29-i)*DAY,e=s+DAY;return{s,d:L.filter(l=>l.start>=s&&l.start<e).reduce((a,l)=>a+l.amt,0),r:D.tx.filter(x=>x.ts>=s&&x.ts<e&&x.kind!=='Disbursement (B2C)').reduce((a,x)=>a+x.amt,0)}});
- const mx=Math.max(1,...days.flatMap(d=>[d.d,d.r]));
- const lv=[0,0,0,0];players.forEach(p=>{const pl=loans.filter(l=>l.pid===p.id&&l.paid>=l.total&&!l.late).length;lv[!p.verified?0:pl>=5?3:pl>=2?2:1]++});
- const ver=players.filter(p=>p.verified).length;
- return `<div class="head"><div><h1>Lending overview</h1><p>All time, with the last 30 days charted. ${new Date().toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long'})}</p></div><button type="button" data-v="loans">Review ${D.loans.filter(l=>l.status==='pending').length} pending applications</button></div>
- <div class="kpis">
-  <div class="kpi"><span>Registered players</span><b>${players.length}</b><small>${ver} verified (${Math.round(ver/players.length*100)}%)</small></div>
-  <div class="kpi"><span>Total disbursed</span><b>${ksh(disb)}</b><small>${L.length} loans</small></div>
-  <div class="kpi"><span>Outstanding portfolio</span><b>${ksh(outst)}</b><small>${open.length} open loans</small></div>
-  <div class="kpi"><span>Repayments received</span><b>${ksh(repaid)}</b><small>${Math.round(repaid/Math.max(1,disb+L.reduce((a,l)=>a+l.fee,0))*100)}% of amount due</small></div>
-  <div class="kpi warn"><span>Overdue loans</span><b>${over.length}</b><small>${ksh(over.reduce((a,l)=>a+l.total-l.paid,0))} owed</small></div>
-  <div class="kpi ${defRate>5?'warn':''}"><span>Default rate</span><b>${defRate.toFixed(1)}%</b><small>30+ days overdue, of loans due</small></div>
-  <div class="kpi"><span>Fee revenue today</span><b>${ksh(revDay)}</b><small>Fees on loans repaid today</small></div>
-  <div class="kpi"><span>Fee revenue, 30 days</span><b>${ksh(revMonth)}</b><small>Before M-Pesa and operating costs</small></div>
- </div>
- <div class="grid2">
-  <div class="card"><h2>Money out vs money in, last 30 days</h2>
-   <div class="chart" role="img" aria-label="Daily disbursements and repayments for the last 30 days">${days.map(d=>`<div title="${fmt(d.s)}: out ${ksh(d.d)}, in ${ksh(d.r)}"><i style="height:${d.d/mx*100}%"></i><i style="height:${d.r/mx*100}%"></i></div>`).join('')}</div>
-   <div class="legend"><span>Disbursed</span><span>Repaid</span><em style="margin-left:auto">${fmt(days[0].s)} – today</em></div></div>
-  <div class="card"><h2>Players by level</h2><div class="bars">${['Level 1 · new','Level 2 · verified','Level 3 · good record','Level 4 · highly reliable'].map((n,i)=>`<div><div class="h"><span>${n}</span><b>${lv[i]}</b></div><div class="b"><i style="width:${lv[i]/players.length*100}%"></i></div></div>`).join('')}</div>
-   <p class="note" style="margin-top:12px">Level is worked out from verification and on-time repayments, the same rules the player app uses.</p></div>
- </div>
- <div class="card"><h2>Needs attention</h2>${flags().slice(0,3).map(f=>`<div class="flag"><b>${f.title}</b> · ${esc(f.text)}</div>`).join('')}<p style="margin:10px 0 0"><button type="button" data-v="flags" class="sm">See all risk flags</button></p></div>`;
+ const outToday=sent.filter(l=>l.sentAt>=today.getTime()).reduce((a,l)=>a+l.amount,0);
+ return `<div class="kpis"><div class="kpi"><span>Waiting for you</span><b>${reqs.length}</b></div><div class="kpi"><span>Sent today</span><b>${ksh(outToday)}</b></div><div class="kpi"><span>Outstanding</span><b>${ksh(open.reduce((a,l)=>a+l.total-l.paid,0))}</b></div><div class="kpi"><span>Overdue loans</span><b style="${open.some(l=>l.state==='overdue')?'color:var(--red)':''}">${open.filter(l=>l.state==='overdue').length}</b></div></div>
+ <div class="head"><div><h1>Loan requests</h1><p>Send the money from your M-Pesa, then enter the M-Pesa code here. Target: within ${set.slaMinutes} minutes.</p></div></div>
+ ${reqs.length?reqs.map(l=>{const p=P(l.phone),age=Math.floor((now()-l.requestedAt)/6e4),left=set.slaMinutes-age;
+ return `<div class="card req"><div class="timer ${left<0?'late':left<=10?'warn':''}"><b>${left<0?'+'+(-left):left}</b>${left<0?'min late':'min left'}</div>
+ <div><h2>${esc(l.name)} needs ${ksh(l.amount)}</h2><div class="note">${esc(l.club)} · ${esc(l.league)} · requested ${fmtT(l.requestedAt)}</div>
+ <dl class="dl"><dt>Send to M-Pesa</dt><dd>${local(l.phone)}</dd><dt>Repay</dt><dd>${ksh(l.total)} within ${l.term} days (fee ${l.feePct}%)</dd><dt>Level</dt><dd>${p.level||'–'} · limit ${ksh(p.limit||0)}</dd><dt>Past loans</dt><dd>${D.loans.filter(x=>x.phone===l.phone&&x.status==='sent').length} (${D.loans.filter(x=>x.phone===l.phone&&x.late).length} late)</dd><dt>Verified</dt><dd>${fmt(p.verifiedAt)}</dd></dl></div>
+ <form class="act" data-send="${l.phone}/${l.id}"><label class="note" for="ref-${l.id}">M-Pesa code of the money you sent</label><div class="line"><input id="ref-${l.id}" name="ref" required autocomplete="off" style="text-transform:uppercase" placeholder="SLK4H7XXXX"><button type="submit" class="pri">Mark sent</button></div>
+ <button type="button" class="bad" data-decline="${l.phone}/${l.id}">Decline request</button></form></div>`}).join(''):'<div class="card"><p class="empty">No requests waiting. New ones appear here automatically, and you get an email if alerts are switched on.</p></div>'}`;
 },
-loans(){
- const {players,loans}=all();
- const pend=D.loans.filter(l=>l.status==='pending');
- let rows=loans.filter(l=>l.status!=='pending');
- if(filt!=='all')rows=rows.filter(l=>lstate(l)[0].toLowerCase().startsWith(filt));
- if(q)rows=rows.filter(l=>(l.id+' '+pname(l.pid,players)).toLowerCase().includes(q));
- rows=rows.sort((a,b)=>b.start-a.start);
- return `<div class="head"><div><h1>Loans</h1><p>Approve or reject applications held for review, and track every loan.</p></div><button type="button" data-csv="loans">Export to Excel (CSV)</button></div>
- <div class="card"><h2>Waiting for review (${pend.length})</h2>${pend.length?`<div class="scroll"><table><thead><tr><th>Applied</th><th>Player</th><th>Club</th><th class="num">Amount</th><th>Why it was held</th><th></th></tr></thead><tbody>${pend.map(l=>{const p=players.find(x=>x.id===l.pid);return `<tr><td>${fmtT(l.start)}</td><td>${esc(p.name)}<br><span class="note">${p.verified?'Verified':'Not verified'}</span></td><td>${esc(cname(p.club))}</td><td class="num">${ksh(l.amt)}</td><td>${esc(l.reason)}</td><td style="white-space:nowrap"><button type="button" class="sm pri" data-approve="${l.id}">Approve</button> <button type="button" class="sm bad" data-reject="${l.id}">Reject</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="note">Nothing waiting. New applications that trip a rule will appear here.</p>'}</div>
- <div class="card"><div class="tools"><input type="search" id="q" placeholder="Search by loan ID or player" value="${esc(q)}" aria-label="Search loans"><select id="filt" aria-label="Filter by status">${[['all','All statuses'],['active','Active'],['overdue','Overdue'],['default','Default'],['repaid','Repaid'],['rejected','Rejected']].map(([v,l])=>`<option value="${v}" ${filt===v?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="scroll"><table><thead><tr><th>Loan</th><th>Player</th><th>Taken</th><th class="num">Amount</th><th class="num">Fee</th><th>Term</th><th>Due</th><th class="num">Paid</th><th>Status</th></tr></thead><tbody>${rows.slice(0,150).map(l=>{const s=lstate(l);return `<tr><td>${l.id}</td><td>${esc(pname(l.pid,players))}</td><td>${fmt(l.start)}</td><td class="num">${ksh(l.amt)}</td><td class="num">${ksh(l.fee)}</td><td>${l.term} days</td><td>${l.due?fmt(l.due):'–'}</td><td class="num">${ksh(l.paid)}</td><td><span class="tag ${s[1]}">${s[0]}</span></td></tr>`}).join('')}</tbody></table></div>
- <p class="note">Showing ${Math.min(150,rows.length)} of ${rows.length} loans, newest first.</p></div>`;
+verify(){
+ const ps=D.players.filter(p=>p.status==='pending').sort((a,b)=>a.submittedAt-b.submittedAt);
+ return `<div class="head"><div><h1>Verify players</h1><p>Check the club, league and proof against the FKF / FIFA Connect records before you verify. Verified players can request loans.</p></div></div>
+ ${ps.length?ps.map(p=>`<div class="card"><div class="req" style="grid-template-columns:minmax(0,1fr) minmax(0,320px)"><div><h2>${esc(p.name)}</h2><div class="note">Sent ${fmtT(p.submittedAt)} · phone ${local(p.phone)}</div>
+ <dl class="dl"><dt>Club</dt><dd>${esc(p.club)}</dd><dt>League</dt><dd>${esc(p.league)}</dd><dt>Position</dt><dd>${esc(p.pos)}</dd><dt>Date of birth</dt><dd>${esc(p.dob)}</dd><dt>FIFA Connect ID</dt><dd>${esc(p.fifaId)||'–'}</dd><dt>National ID</dt><dd>${esc(p.nationalId)||'–'}</dd><dt>Licence photo</dt><dd>${p.hasPhoto?(photos[p.phone]?'':`<button type="button" class="sm" data-photo="${p.phone}">Show photo</button>`):'–'}</dd></dl>
+ ${photos[p.phone]?`<img class="photo" src="${photos[p.phone]}" alt="Licence photo sent by ${esc(p.name)}">`:''}</div>
+ <form class="act" data-reject="${p.phone}"><button type="button" class="pri" data-verify="${p.phone}">Verify player</button><label class="note" for="why-${p.phone}">Or reject, with a reason the player will see</label><input id="why-${p.phone}" name="reason" placeholder="e.g. Not on Mombasa United's registered squad"><button type="submit" class="bad">Reject</button></form></div></div>`).join(''):'<div class="card"><p class="empty">Nobody waiting for verification.</p></div>'}`;
+},
+payments(){
+ const rows=[];D.loans.forEach(l=>(l.repayments||[]).forEach((r,i)=>{if(!r.confirmed&&!r.rejected)rows.push({l,r,i})}));
+ return `<div class="head"><div><h1>Payments to confirm</h1><p>Check each code against your M-Pesa statement before confirming.</p></div></div>
+ <div class="card">${rows.length?`<div class="scroll"><table><thead><tr><th>Reported</th><th>Player</th><th class="num">Amount</th><th>M-Pesa code</th><th class="num">Loan balance</th><th></th></tr></thead><tbody>${rows.map(({l,r,i})=>`<tr><td>${fmtT(r.at)}</td><td>${esc(l.name)}<br><span class="note">${local(l.phone)}</span></td><td class="num">${ksh(r.amount)}</td><td><b>${esc(r.code)}</b></td><td class="num">${ksh(l.total-l.paid)}</td><td style="white-space:nowrap"><button type="button" class="sm pri" data-pay="${l.phone}/${l.id}/${i}">Confirm</button> <button type="button" class="sm bad" data-nopay="${l.phone}/${l.id}/${i}">Not received</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No payments waiting.</p>'}</div>`;
 },
 players(){
- const {players,loans}=all();
- let rows=players;
- if(q)rows=rows.filter(p=>(p.name+' '+p.phone+' '+cname(p.club)+' '+p.id).toLowerCase().includes(q));
- if(filt==='unverified')rows=rows.filter(p=>!p.verified);if(filt==='suspended')rows=rows.filter(p=>p.status==='suspended');
- return `<div class="head"><div><h1>Players</h1><p>Suspend or reactivate accounts. Verification is done by club officials on the team dashboard.</p></div><button type="button" data-csv="players">Export to Excel (CSV)</button></div>
- <div class="card"><div class="tools"><input type="search" id="q" placeholder="Search name, phone, club or ID" value="${esc(q)}" aria-label="Search players"><select id="filt" aria-label="Filter players"><option value="all">All players</option><option value="unverified" ${filt==='unverified'?'selected':''}>Not verified</option><option value="suspended" ${filt==='suspended'?'selected':''}>Suspended</option></select></div>
- <div class="scroll"><table><thead><tr><th>Player</th><th>Club</th><th>Phone</th><th>Joined</th><th>Verified</th><th class="num">Loans</th><th class="num">Owes</th><th>Account</th><th></th></tr></thead><tbody>${rows.slice(0,160).map(p=>{const pl=loans.filter(l=>l.pid===p.id&&l.status!=='pending'&&l.status!=='rejected'),owe=pl.reduce((a,l)=>a+l.total-l.paid,0);return `<tr${p.app?' style="background:#fffbe8"':''}><td>${esc(p.name)}<br><span class="note">${p.id} · ${esc(p.pos)}</span></td><td>${esc(p.club?cname(p.club):p.clubName)}</td><td>${p.phone.slice(0,4)}•••${p.phone.slice(-3)}</td><td>${fmt(p.joined)}</td><td>${p.verified?'<span class="tag t-ok">Yes</span>':'<span class="tag t-pend">Pending</span>'}</td><td class="num">${pl.length}</td><td class="num">${ksh(owe)}</td><td>${p.status==='suspended'?'<span class="tag t-late">Suspended</span>':'<span class="tag t-ok">Active</span>'}</td><td>${p.status==='suspended'?`<button type="button" class="sm" data-unsus="${p.id}">Reactivate</button>`:`<button type="button" class="sm bad" data-sus="${p.id}">Suspend</button>`}</td></tr>`}).join('')}</tbody></table></div>
- <p class="note">Phone numbers are masked. Showing ${Math.min(160,rows.length)} of ${rows.length}. The highlighted row is the account you created in the player app in this browser.</p></div>`;
+ let ps=D.players.slice().sort((a,b)=>b.created-a.created);if(q)ps=ps.filter(p=>(p.name+' '+p.club+' '+p.phone+' '+p.fifaId+' '+p.nationalId).toLowerCase().includes(q));
+ const tag={pending:'<span class="tag t-pend">Checking</span>',verified:'<span class="tag t-ok">Verified</span>',rejected:'<span class="tag t-off">Rejected</span>',suspended:'<span class="tag t-late">Suspended</span>'};
+ return `<div class="head"><div><h1>Players</h1><p>${D.players.length} registered, ${D.players.filter(p=>p.status==='verified').length} verified.</p></div><button type="button" data-csv="players">Export to Excel (CSV)</button></div>
+ <div class="card"><input type="search" id="q" placeholder="Search name, club, phone or ID" value="${esc(q)}" aria-label="Search players" style="width:100%;margin-bottom:10px">
+ <div class="scroll"><table><thead><tr><th>Player</th><th>Club</th><th>Phone</th><th>Status</th><th>Level</th><th class="num">Loans</th><th class="num">Owes</th><th></th></tr></thead><tbody>${ps.map(p=>{const L=D.loans.filter(l=>l.phone===p.phone&&l.status==='sent');return `<tr><td>${esc(p.name)}<br><span class="note">Joined ${fmt(p.created)}</span></td><td>${esc(p.club)} · ${esc(p.league)}</td><td>${local(p.phone)}</td><td>${tag[p.status]}</td><td>${p.level||'–'}</td><td class="num">${L.length}</td><td class="num">${ksh(L.reduce((a,l)=>a+l.total-l.paid,0))}</td><td>${p.status==='suspended'?`<button type="button" class="sm" data-pl="${p.phone}/reactivate">Reactivate</button>`:p.status==='verified'?`<button type="button" class="sm bad" data-pl="${p.phone}/suspend">Suspend</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">No players yet.</td></tr>'}</tbody></table></div></div>`;
 },
-clubs(){
- const {players}=all();
- return `<div class="head"><div><h1>Clubs and team officials</h1><p>Each club's official confirms which registered players are in their squad.</p></div><a href="/team/"><button type="button">Open team dashboard</button></a></div>
- <div class="card"><div class="scroll"><table><thead><tr><th>Club</th><th>League</th><th>County</th><th>Team official</th><th class="num">Players</th><th class="num">Verified</th><th class="num">Awaiting</th></tr></thead><tbody>${D.clubs.map(c=>{const ps=players.filter(p=>p.club===c.id),v=ps.filter(p=>p.verified).length;return `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.league)}</td><td>${esc(c.county)}</td><td>${esc(c.admin)}<br><span class="note">${c.phone.slice(0,4)}•••${c.phone.slice(-3)}</span></td><td class="num">${ps.length}</td><td class="num">${v}</td><td class="num">${ps.length-v}</td></tr>`}).join('')}</tbody></table></div></div>
- <form class="card" id="addclub"><h2>Register a club</h2><div class="form">
-  <label>Club name<input name="name" required></label><label>League<input name="league" required></label><label>County<input name="county" required></label><label>Team official<input name="admin" required></label><label>Official's phone<input name="phone" required inputmode="tel" pattern="0[17][0-9]{8}" title="10 digits starting 07 or 01"></label>
- </div><p style="margin:14px 0 0"><button type="submit" class="pri">Add club</button></p>
- <p class="note">Tip: register the club name a player typed in the player app, and that player will appear on the team dashboard for it.</p></form>`;
-},
-tx(){
- const {players}=all();
- let rows=D.tx;if(q)rows=rows.filter(x=>(x.ref+' '+pname(x.pid,players)+' '+x.kind).toLowerCase().includes(q));
- return `<div class="head"><div><h1>M-Pesa transaction log</h1><p>Disbursements and repayments as they would arrive from the Daraja API.</p></div><button type="button" data-csv="tx">Export to Excel (CSV)</button></div>
- <div class="card"><div class="tools"><input type="search" id="q" placeholder="Search receipt, player or type" value="${esc(q)}" aria-label="Search transactions"></div>
- <div class="scroll"><table><thead><tr><th>Time</th><th>Receipt</th><th>Type</th><th>Player</th><th class="num">Amount</th><th>Result</th></tr></thead><tbody>${rows.slice(0,150).map(x=>`<tr><td>${fmtT(x.ts)}</td><td>${x.ref}</td><td>${x.kind}</td><td>${esc(pname(x.pid,players))}</td><td class="num">${x.kind.startsWith('Disb')?'−':'+'} ${ksh(x.amt)}</td><td>${x.ok?'<span class="tag t-ok">Completed</span>':'<span class="tag t-late">Failed, retry</span>'}</td></tr>`).join('')}</tbody></table></div>
- <p class="note">Receipt numbers are generated for the demo. Showing ${Math.min(150,rows.length)} of ${rows.length}.</p></div>`;
-},
-flags(){
- const f=flags();
- return `<div class="head"><div><h1>Risk flags</h1><p>Patterns worth a human look. A flag is not proof of fraud; check before acting.</p></div></div>
- <div class="card">${f.map(x=>`<div class="flag" style="${x.sev==='Low'?'border-color:#e0b000;background:#fffbea':''}"><span class="tag ${x.sev==='High'?'t-late':x.sev==='Medium'?'t-pend':'t-off'}">${x.sev}</span> <b>${x.title}</b><br>${esc(x.text)}${x.pid!=='APP'?` <button type="button" class="sm bad" data-sus="${x.pid}" style="margin-left:6px">Suspend account</button>`:''}</div>`).join('')||'<p class="note">No flags right now.</p>'}</div>`;
-},
-complaints(){
- const {players}=all();
- return `<div class="head"><div><h1>Complaints and disputes</h1><p>Every complaint gets an owner and a response. Mark it resolved once the player has an answer.</p></div></div>
- <div class="card"><div class="scroll"><table><thead><tr><th>Received</th><th>Player</th><th>Topic</th><th>What they said</th><th>Status</th><th></th></tr></thead><tbody>${D.complaints.slice().sort((a,b)=>b.ts-a.ts).map(c=>`<tr><td>${fmt(c.ts)}</td><td>${esc(pname(c.pid,players))}</td><td><b>${esc(c.topic)}</b></td><td>${esc(c.text)}</td><td>${c.status==='Open'?'<span class="tag t-pend">Open</span>':'<span class="tag t-ok">Resolved</span>'}</td><td>${c.status==='Open'?`<button type="button" class="sm" data-resolve="${c.id}">Mark resolved</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
+loans(){
+ const L=D.loans.slice().sort((a,b)=>b.requestedAt-a.requestedAt);
+ const tag={requested:'t-pend',rejected:'t-off',active:'t-due',overdue:'t-late',repaid:'t-ok'};
+ return `<div class="head"><div><h1>All loans</h1><p>${L.filter(l=>l.status==='sent').length} sent, ${ksh(L.filter(l=>l.status==='sent').reduce((a,l)=>a+l.amount,0))} in total.</p></div><button type="button" data-csv="loans">Export to Excel (CSV)</button></div>
+ <div class="card"><div class="scroll"><table><thead><tr><th>Requested</th><th>Player</th><th class="num">Amount</th><th class="num">Total</th><th>Sent</th><th>M-Pesa code</th><th>Due</th><th class="num">Paid</th><th>Status</th></tr></thead><tbody>${L.map(l=>`<tr><td>${fmtT(l.requestedAt)}</td><td>${esc(l.name)}<br><span class="note">${esc(l.club)}</span></td><td class="num">${ksh(l.amount)}</td><td class="num">${ksh(l.total)}</td><td>${fmtT(l.sentAt)}</td><td>${esc(l.mpesaRef||'')}</td><td>${fmt(l.dueAt)}</td><td class="num">${ksh(l.paid)}</td><td><span class="tag ${tag[l.state]}">${l.state==='repaid'&&l.late?'repaid late':l.state}</span></td></tr>`).join('')||'<tr><td colspan="9" class="empty">No loans yet.</td></tr>'}</tbody></table></div></div>`;
 },
 settings(){
  const s=D.settings;
- return `<div class="head"><div><h1>Pricing and limits</h1><p>Set what players can borrow and what it costs. Changes apply to new loans only.</p></div></div>
- <form class="card" id="set"><h2>Repayment terms and fees</h2>
-  <div class="form">${[7,14,30].map(t=>`<label>${t}-day fee (%)<input type="number" name="fee${t}" min="0" max="50" step="0.5" value="${s.fees[t]}" required></label>`).join('')}</div>
-  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">${[7,14,30].map(t=>`<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="on${t}" ${s.terms[t]?'checked':''} style="width:20px;min-height:20px"> Offer ${t} days</label>`).join('')}</div>
-  <h2 style="margin-top:22px">Borrowing limits</h2>
-  <div class="form"><label>Minimum loan (Ksh)<input type="number" name="min" min="50" max="500" step="50" value="${s.min}" required></label>${['Level 1 · new','Level 2 · verified','Level 3 · good record','Level 4 · highly reliable'].map((n,i)=>`<label>${n} (Ksh)<input type="number" name="lim${i}" min="50" max="5000" step="50" value="${s.limits[i]}" required></label>`).join('')}</div>
-  <p id="seterr" class="flag" hidden></p>
-  <p style="margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="pri">Save settings</button><button type="button" data-defaults="1">Restore defaults</button></p>
-  <p class="note">The fee levels here are placeholders for the demo. Real pricing must follow the Central Bank of Kenya rules that apply to your licence, and must be shown to the player before they accept.</p>
- </form>
- <div class="card"><h2>Change history</h2>${D.log.length?`<table><tbody>${D.log.slice(0,12).map(x=>`<tr><td>${fmtT(x.ts)}</td><td>${esc(x.text)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No changes yet.</p>'}</div>
- <div class="card"><h2>Demo data</h2><p class="note">Regenerate the sample players, loans and transactions. Your settings and the player-app account are kept.</p><button type="button" class="bad" data-regen="1">Reset sample data</button></div>`;
+ return `<div class="head"><div><h1>Settings</h1><p>Changes apply to new requests only.</p></div></div>
+ <form class="card" id="set"><h2>Repayment periods and fees</h2><div class="form">${[7,14,30].map(t=>`<label>${t}-day fee (%)<input type="number" name="fee${t}" min="0" max="50" step="0.5" value="${s.fees[t]}" required></label>`).join('')}</div>
+ <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">${[7,14,30].map(t=>`<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="on${t}" ${s.terms[t]?'checked':''} style="width:20px;min-height:20px"> Offer ${t} days</label>`).join('')}</div>
+ <h2 style="margin-top:20px">Limits</h2><div class="form"><label>Minimum loan (Ksh)<input type="number" name="min" min="50" step="50" value="${s.min}" required></label>${s.limits.map((x,i)=>`<label>Level ${i+1} limit (Ksh)<input type="number" name="lim${i}" min="50" step="50" value="${x}" required></label>`).join('')}</div>
+ <h2 style="margin-top:20px">How players repay</h2><div class="form" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><label>Shown to players<input name="repayTo" maxlength="120" value="${esc(s.repayTo)}" placeholder="e.g. M-Pesa 0712 345 678 (your name) or Paybill 123456, account = your phone"></label><label>Answer requests within (minutes)<input type="number" name="sla" min="5" max="1440" value="${s.slaMinutes}"></label></div>
+ ${err?`<p class="err">${esc(err)}</p>`:''}<p style="margin:16px 0 0"><button type="submit" class="pri">Save settings</button></p>
+ <p class="note">Fees here are placeholders until you set your own. Pricing must follow the Central Bank of Kenya rules that apply to your business.</p></form>`;
 }
 };
 
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function logit(text){D.log.unshift({ts:now(),text});}
-function setApp(fn){const S=load(PK);if(S&&S.p){fn(S);store(PK,S)}}
-function csv(kind){
- const {players,loans}=all();let rows;
- if(kind==='loans')rows=[['Loan ID','Player','Club','Taken','Amount','Fee','Total','Term (days)','Due','Paid','Status'],...loans.map(l=>{const p=players.find(x=>x.id===l.pid)||{};return[l.id,p.name,cname(p.club),new Date(l.start).toISOString().slice(0,10),l.amt,l.fee,l.total,l.term,l.due?new Date(l.due).toISOString().slice(0,10):'',l.paid,lstate(l)[0]]})];
- if(kind==='players')rows=[['Player ID','Name','Club','Position','Joined','Verified','Account'],...players.map(p=>[p.id,p.name,p.club?cname(p.club):p.clubName,p.pos,new Date(p.joined).toISOString().slice(0,10),p.verified?'Yes':'No',p.status])];
- if(kind==='tx')rows=[['Time','Receipt','Type','Player','Amount','Result'],...D.tx.map(x=>[new Date(x.ts).toISOString(),x.ref,x.kind,pname(x.pid,players),x.amt,x.ok?'Completed':'Failed'])];
- const body=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+body],{type:'text/csv'}));a.download=`uwanja-${kind}-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();
- toast('CSV downloaded: opens in Excel');
+function render(){
+ clearInterval(timer);
+ if(!pw||!D){$('#root').innerHTML=`<form class="login" id="signin"><h1>Uwanja admin</h1><p class="note">Sign in with the admin password set in Netlify.</p><label for="pw" style="font-weight:600;display:block;margin:14px 0 6px">Admin password</label><input id="pw" type="password" required autocomplete="current-password" style="width:100%">${err?`<p class="err">${esc(err)}</p>`:''}<button type="submit" class="pri" style="width:100%;margin-top:16px">Sign in</button></form>`;return}
+ const focus=document.activeElement&&document.activeElement.id==='q'?'q':null,val=focus&&$('#q').value;
+ $('#root').innerHTML=shell(V[view]());
+ if(focus&&$('#'+focus)){const el=$('#'+focus);el.focus();if(val!=null&&el.value!==undefined)el.value=val}
+ timer=setInterval(()=>{const busy=view==='settings'||[...document.querySelectorAll('main input')].some(i=>i===document.activeElement||((i.name==='ref'||i.name==='reason')&&i.value));if(!busy)load().catch(()=>{})},20000);
 }
 
-document.addEventListener('click',e=>{
+function csv(kind){
+ let rows;
+ if(kind==='players')rows=[['Name','Phone','Club','League','Position','Status','FIFA Connect ID','National ID','Joined','Level'],...D.players.map(p=>[p.name,local(p.phone),p.club,p.league,p.pos,p.status,p.fifaId,p.nationalId,new Date(p.created).toISOString().slice(0,10),p.level])];
+ else rows=[['Requested','Player','Phone','Club','Amount','Fee','Total','Term (days)','Sent','M-Pesa code','Due','Paid','Status'],...D.loans.map(l=>[new Date(l.requestedAt).toISOString(),l.name,local(l.phone),l.club,l.amount,l.fee,l.total,l.term,l.sentAt?new Date(l.sentAt).toISOString():'',l.mpesaRef||'',l.dueAt?new Date(l.dueAt).toISOString().slice(0,10):'',l.paid,l.state])];
+ const body=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+body],{type:'text/csv'}));a.download=`uwanja-${kind}-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();
+}
+
+async function act(path,body,done){try{await api(path,body);toast(done);await load()}catch(e){toast(e.message)}}
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='signin'){pw=$('#pw').value;try{sessionStorage.setItem(PW,pw)}catch(x){}err='';try{await load()}catch(x){}return}
+ if(f.dataset.send){const [ph,id]=f.dataset.send.split('/');act(`/loans/${ph}/${id}`,{action:'send',ref:f.elements.ref.value},'Marked as sent. The player can see it now.')}
+ if(f.dataset.reject){act(`/players/${f.dataset.reject}`,{action:'reject',reason:f.elements.reason.value},'Player rejected')}
+ if(f.id==='set'){const v=n=>f.elements[n].value;err='';
+  try{await api('/settings',{fees:{7:+v('fee7'),14:+v('fee14'),30:+v('fee30')},terms:{7:f.elements.on7.checked,14:f.elements.on14.checked,30:f.elements.on30.checked},min:+v('min'),limits:[0,1,2,3].map(i=>+v('lim'+i)),repayTo:v('repayTo'),slaMinutes:+v('sla')});toast('Settings saved');await load()}catch(x){err=x.message;render()}}
+});
+document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.v){view=d.v;q='';filt='all';render();window.scrollTo(0,0)}
- if(d.approve){const l=D.loans.find(x=>x.id===d.approve);l.status='active';l.start=now();l.due=now()+l.term*DAY;D.tx.unshift({id:'T'+Date.now(),ts:now(),kind:'Disbursement (B2C)',pid:l.pid,amt:l.amt,ref:'S'+Math.random().toString(36).slice(2,11).toUpperCase(),ok:true});logit(`Approved ${l.id} (${ksh(l.amt)})`);save();render();toast('Approved and sent to M-Pesa (simulated)')}
- if(d.reject){const l=D.loans.find(x=>x.id===d.reject);l.status='rejected';logit(`Rejected ${l.id}`);save();render();toast('Application rejected; player notified by SMS (simulated)')}
- if(d.sus||d.unsus){const id=d.sus||d.unsus,on=!!d.sus;if(id==='APP')setApp(S=>{S.p.suspended=on});else{const p=D.players.find(x=>x.id===id);if(p)p.status=on?'suspended':'active'}logit(`${on?'Suspended':'Reactivated'} ${id}`);save();render();toast(on?'Account suspended: no new loans':'Account reactivated')}
- if(d.resolve){const c=D.complaints.find(x=>x.id===d.resolve);c.status='Resolved';logit(`Resolved complaint ${c.id}`);save();render()}
+ if(d.v){view=d.v;err='';q='';render();window.scrollTo(0,0)}
+ if(d.act==='signout'){pw='';D=null;try{sessionStorage.removeItem(PW)}catch(x){}render()}
+ if(d.decline){const [ph,id]=d.decline.split('/');act(`/loans/${ph}/${id}`,{action:'reject',reason:'Request declined by Uwanja. Contact us for details.'},'Request declined')}
+ if(d.verify)act(`/players/${d.verify}`,{action:'verify'},'Player verified');
+ if(d.photo){try{const r=await api('/photo/'+d.photo);photos[d.photo]=r.photo;render()}catch(x){toast(x.message)}}
+ if(d.pay){const [ph,id,i]=d.pay.split('/');act(`/loans/${ph}/${id}`,{action:'confirm',index:+i},'Payment confirmed')}
+ if(d.nopay){const [ph,id,i]=d.nopay.split('/');act(`/loans/${ph}/${id}`,{action:'decline-payment',index:+i},'Marked as not received')}
+ if(d.pl){const [ph,a]=d.pl.split('/');act(`/players/${ph}`,{action:a},a==='suspend'?'Player suspended':'Player reactivated')}
  if(d.csv)csv(d.csv);
- if(d.defaults){D.settings=structuredClone(DEF);logit('Restored default pricing and limits');save();render();toast('Defaults restored')}
- if(d.regen){const keep={settings:D.settings,log:D.log};D=generate();Object.assign(D,keep);logit('Regenerated sample data');save();render();toast('Sample data regenerated')}
 });
-document.addEventListener('input',e=>{
- if(e.target.id==='q'){q=e.target.value.toLowerCase();const pos=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
-});
-document.addEventListener('change',e=>{if(e.target.id==='filt'){filt=e.target.value;render()}});
-document.addEventListener('submit',e=>{
- e.preventDefault();const f=e.target,v=n=>f.elements[n].value;
- if(f.id==='addclub'){D.clubs.push({id:'C'+(D.clubs.length+1)+'-'+Date.now().toString(36).slice(-3),name:v('name').trim(),league:v('league').trim(),county:v('county').trim(),admin:v('admin').trim(),phone:v('phone').trim(),joined:now()});logit(`Registered club ${v('name').trim()}`);save();render();toast('Club added')}
- if(f.id==='set'){
-  const lim=[0,1,2,3].map(i=>+v('lim'+i)),min=+v('min'),terms={7:f.elements.on7.checked,14:f.elements.on14.checked,30:f.elements.on30.checked};
-  const err=!Object.values(terms).some(Boolean)?'Offer at least one repayment term.':lim.some((x,i)=>i&&x<lim[i-1])?'Each level limit must be at least the level below it.':min>lim[0]?'The minimum loan cannot be above the Level 1 limit.':'';
-  if(err){const p=$('#seterr');p.hidden=false;p.textContent=err;return}
-  D.settings={fees:{7:+v('fee7'),14:+v('fee14'),30:+v('fee30')},terms,min,limits:lim};
-  logit(`Saved pricing: ${[7,14,30].filter(t=>terms[t]).map(t=>t+'d '+D.settings.fees[t]+'%').join(', ')}; limits ${lim.join('/')}; minimum ${min}`);
-  save();render();toast('Saved. The player app uses these for new loans.');
- }
-});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==view){view=h;render()}});
-window.addEventListener('storage',e=>{if(e.key===PK)render()});
-{const h=location.hash.slice(1);if(V[h])view=h}
-render();
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.toLowerCase();const pos=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}});
+if(pw)load().catch(()=>{});else render();
 }
 </script>
 </body>
