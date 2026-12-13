@@ -1,0 +1,8 @@
+{
+  "name": "uwanja-wallet",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
