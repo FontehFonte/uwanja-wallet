@@ -84,13 +84,16 @@ input[type=range]{padding:0;min-height:40px;accent-color:var(--green);border:0;b
 <script>
 {
 const KEY='uwanja-wallet-v1';
-const FEES={7:.05,14:.08,30:.12};
-const LEVELS=[[1,'New player',100],[2,'Verified player',200],[3,'Good repayment record',350],[4,'Highly reliable player',500]];
+const CFG=(()=>{try{return JSON.parse(localStorage.getItem('uwanja-admin-v1')).settings}catch(e){return null}})()||{fees:{7:5,14:8,30:12},terms:{7:true,14:true,30:true},min:100,limits:[100,200,350,500]};
+const FEES={7:CFG.fees[7]/100,14:CFG.fees[14]/100,30:CFG.fees[30]/100};
+const TERMS=[7,14,30].filter(t=>CFG.terms[t]);if(!TERMS.length)TERMS.push(14);
+const MIN=CFG.min;
+const LEVELS=[[1,'New player',CFG.limits[0]],[2,'Verified player',CFG.limits[1]],[3,'Good repayment record',CFG.limits[2]],[4,'Highly reliable player',CFG.limits[3]]];
 const TIPS=['Borrow only for a real need you can repay from money you know is coming.','Pick the shortest term you can comfortably meet: it costs less.','Repaying early or on time is the fastest way to raise your limit.','Never borrow to repay another loan. Talk to us early if you will be late.','Set aside a small amount after every allowance or match fee as an emergency buffer.'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ksh=n=>'Ksh '+Math.round(n).toLocaleString('en-KE');
-let S=null,tab='home',pick={amt:100,term:7,ok:false};
+let S=null,tab='home',pick={amt:MIN,term:TERMS[0],ok:false};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S={p:null,loans:[],tx:[],off:0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -122,7 +125,7 @@ function level(){
  return LEVELS[l-1];
 }
 const limit=()=>level()[2];
-const available=()=>active()?0:limit();
+const available=()=>active()||S.p.suspended?0:limit();
 const outstanding=()=>{const a=active();return a?a.total-a.paid:0};
 
 function render(){
@@ -161,6 +164,7 @@ function home(){
   <div class="amt">${ksh(available())}</div>
   <small>Level ${lv[0]}: ${lv[1]} · limit ${ksh(limit())}</small>
  </div>
+ ${p.suspended?`<div class="alert"><b>Account suspended.</b> New loans are paused. You can still repay any balance.</div>`:''}
  ${a&&overdue(a)?`<div class="alert"><b>Your loan is overdue.</b> Repay ${ksh(outstanding())} as soon as you can. Late repayment lowers your level by one; there are no extra penalty fees.</div>`:''}
  <div class="stats">
   <div><b>${ksh(outstanding())}</b><span>Outstanding${a?' · due '+fmt(a.due):''}</span></div>
@@ -169,7 +173,7 @@ function home(){
  <div class="stack" style="margin-top:14px">
   ${a?`<button type="button" class="y" data-go="loans">Repay loan</button>`:`<button type="button" data-go="loans">Apply for a loan</button>`}
  </div>
- ${!p.verified?`<div class="card"><h3>Raise your limit to Ksh 200</h3><p class="mute" style="margin:0 0 12px">Ask your coach or team official to confirm you play for ${esc(p.team)}. They see your name and team only.</p><button type="button" class="alt" data-act="verify">Simulate team official verification</button></div>`:''}
+ ${!p.verified?`<div class="card"><h3>Raise your limit to ${ksh(LEVELS[1][2])}</h3>${p.notSquad?`<div class="alert" style="margin:0 0 12px">The ${esc(p.team)} official said you're not in their squad. Check the team name you registered with.</div>`:''}<p class="mute" style="margin:0 0 12px">Ask your coach or team official to confirm you play for ${esc(p.team)}. They see your name and team only.</p><div class="stack"><a href="/team/" style="display:block"><button type="button" class="alt" tabindex="-1">Open the team dashboard demo</button></a><button type="button" class="alt" data-act="verify">Simulate team official verification</button></div></div>`:''}
  <div class="card"><h3>Recent activity</h3>${S.tx.length?S.tx.slice(0,4).map(txRow).join(''):'<p class="mute" style="margin:0">No activity yet.</p>'}</div>
  <div class="card tip"><h3>Money tip</h3><p style="margin:0">${TIPS[S.tx.length%TIPS.length]}</p></div>`;
 }
@@ -193,17 +197,18 @@ function loans(){
   <button type="submit" style="margin-top:14px">Send STK push to ${mask(S.p.phone)}</button>
   <p class="mute" style="margin:10px 0 0">You can also pay via Paybill once the business number is set up.</p>
  </form>`}
+ if(S.p.suspended)return `<h2 style="font-size:32px">Borrowing paused</h2><div class="alert">Your account has been suspended by Uwanja, so you can't take new loans right now. Contact support if you think this is a mistake.</div>`;
  const max=available();
- if(pick.amt>max)pick.amt=max;
+ if(pick.amt>max)pick.amt=max;if(pick.amt<MIN)pick.amt=MIN;if(!TERMS.includes(pick.term))pick.term=TERMS[0];
  const fee=Math.round(pick.amt*FEES[pick.term]),due=day(now())+pick.term*864e5;
  return `<h2 style="font-size:32px">Apply for a loan</h2>
  <form id="apply" class="card">
   <label for="l-amt" style="margin-top:0">How much do you need?</label>
   <div class="big" id="l-show">${ksh(pick.amt)}</div>
-  <input id="l-amt" type="range" min="100" max="${max}" step="50" value="${pick.amt}" ${max<=100?'disabled':''} aria-describedby="l-range">
-  <div id="l-range" class="mute" style="display:flex;justify-content:space-between"><span>Ksh 100</span><span>Your limit ${ksh(max)}</span></div>
+  <input id="l-amt" type="range" min="${MIN}" max="${max}" step="50" value="${pick.amt}" ${max<=MIN?'disabled':''} aria-describedby="l-range">
+  <div id="l-range" class="mute" style="display:flex;justify-content:space-between"><span>${ksh(MIN)}</span><span>Your limit ${ksh(max)}</span></div>
   <label>Repay within</label>
-  <div class="seg" role="group" aria-label="Repayment period">${[7,14,30].map(t=>`<button type="button" data-term="${t}" aria-pressed="${pick.term===t}">${t} days</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Repayment period">${TERMS.map(t=>`<button type="button" data-term="${t}" aria-pressed="${pick.term===t}">${t} days</button>`).join('')}</div>
   <div class="card" style="background:var(--app)">
    <div class="row"><span>You receive on M-Pesa</span><b id="l-rec">${ksh(pick.amt)}</b></div>
    <div class="row"><span>Fee (${Math.round(FEES[pick.term]*100)}%)</span><b id="l-fee">${ksh(fee)}</b></div>
